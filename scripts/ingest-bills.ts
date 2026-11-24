@@ -164,12 +164,19 @@ async function ingestBills(since: number, opts: Opts) {
   const seenPdf = new Set<string>();
 
   for (const page of pages) {
-    for (const sec of parseSections(await fetchText(page), page)) {
+    const sections = parseSections(await fetchText(page), page);
+    // 最新ページは1つの会議だけを載せる。「提出議案等」の欄に会議名がないときは、
+    // 同じページの別の欄（「令和８年定例会１２月定例会議 付議事件一覧」のリンクなど）から拾う
+    const pageName =
+      page === BILLS_CURRENT
+        ? (sections.flatMap((s) => [s.heading, ...s.links.map((l) => l.text)]).map((t) => normalizeSessionName(t)).find(Boolean) ?? null)
+        : null;
+    for (const sec of sections) {
       // 最新ページは見出しが「提出議案等」なので、会議名はリンク文字から拾う
       const name =
         normalizeSessionName(sec.heading) ??
         sec.links.map((l) => normalizeSessionName(l.text)).find(Boolean) ??
-        null;
+        pageName;
       const billLinks = sec.links.filter((l) => /^(議案第|議提議案第|委員会提出議案第)/.test(toHankaku(l.text)) && !seenPdf.has(l.url));
       const year = mostCommon(billLinks.map((l) => fileYear(l.url))) ?? yearFromLabel(sec.heading);
       if (!name || !year || year < since || billLinks.length === 0) continue;
