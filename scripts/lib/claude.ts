@@ -10,6 +10,9 @@ export const MODEL = process.env.CLAUDE_MODEL ?? "claude-sonnet-5";
 /** サブスクの利用上限に達したときのエラー。取り込みを止めるために区別する */
 export class UsageLimitError extends Error {}
 
+/** Claude Code のログインが切れているときのエラー。続けても全部失敗するので、利用上限と同じく取り込みを止める */
+export class LoginError extends UsageLimitError {}
+
 function runClaude(args: string[], input: string): Promise<string> {
   // API キーが環境にあると Claude Code がそちらで課金してしまうので、必ず外す
   const env = { ...process.env };
@@ -78,6 +81,11 @@ async function generateOnce<T extends z.ZodType>(opts: {
   }
   if (res.is_error || res.structured_output == null) {
     const msg = String(res.result ?? "");
+    if (res.api_error_status === 401 || /authenticate|not logged in|log ?in|OAuth/i.test(msg)) {
+      throw new LoginError(
+        `Claude Code にログインしていません（ログインが切れています）。ターミナルで \`claude auth login\` を実行してから、同じコマンドを再実行してください（${msg.slice(0, 120)}）`,
+      );
+    }
     if (res.api_error_status === 429 || /limit|上限|usage/i.test(msg)) {
       throw new UsageLimitError(`Claude の利用上限に達しました。時間をおいて再実行してください（${msg.slice(0, 200)}）`);
     }

@@ -61,6 +61,8 @@ cp .env.example .env
 ```
 
 要約には Claude Code を使います。ターミナルで `claude` を起動し、`/login` で claude.ai アカウントにログインしておいてください。
+（`claude auth status` でログインしているか確認でき、切れていたら `claude auth login` でログインし直せます。
+ログインが切れているときは、取り込みスクリプトが最初の1件で止まってそのことを表示します。）
 
 ### 3. データの取り込み（初回）
 
