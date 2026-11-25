@@ -172,3 +172,15 @@ npm run digest -- --latest --preview             # 保存せずに試す
 3. `npm run theme -- --slug=skate` で作る（材料が変わっていなければ AI を呼ばない。`--all` で全テーマ）
 
 初めて使うときは、Supabase の SQL Editor で `supabase/migrations/20261103000000_themes.sql` を実行しておいてください。
+
+## 更新の確認（手動・定期）
+
+市議会の公開情報と Supabase の中身を比べ、取り込みが必要なものと市議会HPの新着を表示します（読むだけ。AI は使いません）。
+
+```bash
+npm run check:updates             # 新着は7日以内
+npm run check:updates -- --days=14
+```
+
+Supabase に問い合わせるので、Free プランの「1週間アクセスがないと一時停止」の対策にもなります。
+Claude デスクトップアプリのスケジュールタスク（6日ごと）で、このコマンドを実行して結果を報告するようにしています。
