@@ -1,7 +1,6 @@
-import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import greenTower from "@/assets/green-tower.webp";
 import odako from "@/assets/odako.webp";
+import { Photo } from "@/components/photo";
 import { QuestionCard } from "@/components/question-card";
 import {
   Badge,
@@ -37,22 +36,17 @@ export default async function Home() {
     <div className="space-y-12">
       <section className="overflow-hidden rounded-2xl bg-primary-soft">
         {/* 相模原の風景（写真はサイト運営者の撮影） */}
-        <div className="grid grid-cols-3 gap-1">
-          <Photo
-            src={odako}
-            alt="相模の大凧まつりで、大凧を揚げる人たち"
-            caption="相模の大凧"
-            position="50% 30%"
-            className="col-span-2"
-            priority
-          />
-          <Photo
-            src={greenTower}
-            alt="あじさいの奥にそびえる麻溝公園のグリーンタワー"
-            caption="麻溝公園"
-            position="50% 15%"
-          />
-        </div>
+        <Photo
+          photo={{
+            src: odako,
+            alt: "相模の大凧まつりで、大凧を揚げる人たち",
+            caption: "相模の大凧",
+            position: "50% 35%",
+          }}
+          className="h-48 sm:h-80"
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          priority
+        />
         <div className="px-6 py-8">
           <h1 className="text-3xl font-bold text-primary">{SITE_NAME}</h1>
           <p className="mt-3 max-w-2xl">
@@ -197,40 +191,5 @@ export default async function Home() {
         </Link>
       </Card>
     </div>
-  );
-}
-
-function Photo({
-  src,
-  alt,
-  caption,
-  className = "",
-  priority = false,
-  position = "50% 50%",
-}: {
-  src: StaticImageData;
-  alt: string;
-  caption: string;
-  className?: string;
-  priority?: boolean;
-  /** 写真のどこを見せるか（横 縦） */
-  position?: string;
-}) {
-  return (
-    <figure className={`relative h-44 sm:h-72 ${className}`}>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        priority={priority}
-        placeholder="blur"
-        sizes="(min-width: 1024px) 680px, 66vw"
-        className="object-cover"
-        style={{ objectPosition: position }}
-      />
-      <figcaption className="absolute right-0 bottom-0 rounded-tl-md bg-black/45 px-2 py-0.5 text-[11px] text-white">
-        {caption}
-      </figcaption>
-    </figure>
   );
 }
