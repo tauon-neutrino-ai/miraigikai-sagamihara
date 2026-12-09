@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "このサイトについて" };
 export default function AboutPage() {
   return (
     <div className="space-y-8">
-      <PageTitle photo="odako" title="このサイトについて" />
+      <PageTitle photo="hirugatake" title="このサイトについて" />
 
       <section className="space-y-2">
         <p>

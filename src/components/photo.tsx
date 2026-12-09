@@ -1,6 +1,7 @@
 // 相模原の風景写真（写真はサイト運営者の撮影）。右下に場所の名前を小さく出す。
 import Image, { type StaticImageData } from "next/image";
 import greenTower from "@/assets/green-tower.webp";
+import hirugatake from "@/assets/hirugatake.webp";
 import illumillion from "@/assets/illumillion.webp";
 import odako from "@/assets/odako.webp";
 import sagamiharaParkNight from "@/assets/sagamihara-park-night.webp";
@@ -53,6 +54,12 @@ export const PAGE_PHOTOS = {
     alt: "さがみ湖イルミリオンの光で描かれた建物と噴水",
     caption: "さがみ湖イルミリオン",
     position: "50% 45%",
+  },
+  hirugatake: {
+    src: hirugatake,
+    alt: "夕焼けの蛭ヶ岳山頂の標柱と、遠くに見える富士山",
+    caption: "蛭ヶ岳（丹沢の最高峰）",
+    position: "45% 20%",
   },
   odako: {
     src: odako,
