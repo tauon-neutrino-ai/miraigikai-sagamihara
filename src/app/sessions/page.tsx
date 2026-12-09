@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, EmptyState, PageTitle } from "@/components/ui";
+import { Badge, EmptyState, PageTitle, CardMore } from "@/components/ui";
 import { getSessionSummaries } from "@/lib/data";
 
 export const metadata: Metadata = { title: "会議のまとめ" };
@@ -43,6 +43,7 @@ export default async function SessionsPage() {
                       ))}
                   </ul>
                 )}
+                <CardMore />
               </Link>
             </li>
           ))}

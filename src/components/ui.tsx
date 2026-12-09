@@ -105,3 +105,13 @@ export function ScoreNotice({ className = "" }: { className?: string }) {
     </p>
   );
 }
+
+/** カード（全体がリンク）の下に置く「押すと詳しいページへ移る」ことを示す文字 */
+export function CardMore({ label = "くわしく見る" }: { label?: string }) {
+  return (
+    <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">
+      {label}
+      <span aria-hidden>›</span>
+    </span>
+  );
+}

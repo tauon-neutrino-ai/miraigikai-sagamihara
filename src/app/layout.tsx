@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
+import { DISPLAY_SETTINGS_BOOT, DisplaySettings } from "@/components/display-settings";
+import { SiteNav } from "@/components/site-nav";
 import { SITE_NAME } from "@/lib/constants";
 import "./globals.css";
 
@@ -11,34 +14,24 @@ export const metadata: Metadata = {
   other: { google: "notranslate" },
 };
 
-const NAV = [
-  { href: "/sessions", label: "会議のまとめ" },
-  { href: "/themes", label: "テーマ深掘り" },
-  { href: "/bills", label: "議案" },
-  { href: "/questions", label: "一般質問・代表質問" },
-  { href: "/members", label: "議員" },
-  { href: "/legislation", label: "議員立法" },
-  { href: "/about", label: "このサイトについて" },
-];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" translate="no" className="h-full antialiased">
+    <html lang="ja" translate="no" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
+        {/* 保存されている「ふりがな」「文章の量」の設定を、表示の前に反映する */}
+        <Script id="display-settings-boot" strategy="beforeInteractive">
+          {DISPLAY_SETTINGS_BOOT}
+        </Script>
         <header className="border-b border-border bg-surface">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
+          <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3">
             <Link href="/" className="text-lg font-bold text-primary">
               {SITE_NAME}
             </Link>
-            <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
-              {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="hover:text-primary">
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
+            <SiteNav />
           </div>
         </header>
+        <DisplaySettings />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
         <footer className="border-t border-border bg-surface text-xs text-muted">
           <div className="mx-auto max-w-5xl space-y-1 px-4 py-6">

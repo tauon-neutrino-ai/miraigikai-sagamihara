@@ -66,7 +66,7 @@ async function MemberDetail({ params }: { params: Promise<{ id: string }> }) {
           {m.stats?.was_vice_chair && <Badge tone="accent">副議長経験あり</Badge>}
           {legislations.length > 0 && <Badge tone="accent">議員立法 {legislations.length}件</Badge>}
         </div>
-        {m.committees.length > 0 && <p className="mt-3 text-sm">役職・所属委員会: {m.committees.join("、")}</p>}
+        {m.committees.length > 0 && <p className="detail-only mt-3 text-sm">役職・所属委員会: {m.committees.join("、")}</p>}
       </header>
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -84,7 +84,7 @@ async function MemberDetail({ params }: { params: Promise<{ id: string }> }) {
           <h2 className="mb-3 font-bold">よく質問する分野</h2>
           {m.topFields.length ? <FieldBars data={m.topFields} /> : <p className="text-sm text-muted">まだデータがありません。</p>}
         </Card>
-        <Card>
+        <Card className="detail-only">
           <h2 className="mb-3 font-bold">質問の評価（平均）</h2>
           <ScoreNotice className="mb-3" />
           {scored.length ? <ScoreBreakdown scores={avgScores} /> : <p className="text-sm text-muted">まだデータがありません。</p>}
@@ -92,7 +92,7 @@ async function MemberDetail({ params }: { params: Promise<{ id: string }> }) {
       </div>
 
       {best.length > 0 && (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="detail-only grid gap-6 md:grid-cols-2">
           <section>
             <h2 className="mb-2 text-lg font-bold">評価の高かった質問</h2>
             <ul className="space-y-3">

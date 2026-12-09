@@ -53,3 +53,19 @@ body {
   line-height: 1.75;
   font-feature-settings: "palt";
 }
+
+/* 「文章の量：かんたん」では、くわしい情報（点数の内訳・経緯・根拠のリンクなど）を隠す */
+html[data-mode="easy"] .detail-only {
+  display: none !important;
+}
+
+/* ふりがな */
+ruby rt {
+  font-size: 0.55em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+html[data-furigana="on"] body {
+  line-height: 2.1;
+}
+

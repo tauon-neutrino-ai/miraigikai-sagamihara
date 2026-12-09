@@ -56,7 +56,7 @@ async function SessionDetail({ params }: { params: Promise<{ id: string }> }) {
                         <h3 className="font-bold">{item.title}</h3>
                         {item.contested && <Badge tone="primary">意見が分かれた</Badge>}
                       </div>
-                      <p className="mt-2 text-sm">{item.description}</p>
+                      <p className="detail-only mt-2 text-sm">{item.description}</p>
                       {linked.length > 0 && (
                         <ul className="mt-3 space-y-1 text-sm">
                           {linked.map((b) => (
@@ -101,8 +101,8 @@ async function SessionDetail({ params }: { params: Promise<{ id: string }> }) {
                         <FieldTag field={item.field} />
                         <span className="ml-auto text-sm font-bold text-primary">{linked.length}人が質問</span>
                       </div>
-                      <p className="mt-2 text-sm">{item.description}</p>
-                      <p className="mt-2 text-sm">
+                      <p className="detail-only mt-2 text-sm">{item.description}</p>
+                      <p className="detail-only mt-2 text-sm">
                         <span className="font-bold text-muted">市の答え：</span>
                         {item.response}
                       </p>

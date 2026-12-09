@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EmptyState, PageTitle } from "@/components/ui";
+import { EmptyState, PageTitle, CardMore } from "@/components/ui";
 import { getThemes } from "@/lib/data";
 
 export const metadata: Metadata = { title: "テーマ深掘り" };
@@ -23,6 +23,7 @@ export default async function ThemesPage() {
                 <h2 className="text-lg font-bold">{t.title}</h2>
                 {t.description && <p className="mt-1 text-sm text-muted">{t.description}</p>}
                 <p className="mt-3 text-sm font-medium text-primary">{t.content.headline}</p>
+                <CardMore />
               </Link>
             </li>
           ))}

@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { FIELDS } from "@/lib/constants";
 import type { Bill } from "@/lib/types";
-import { Badge, FieldTag, ResultBadge, billLabel } from "./ui";
+import { FilterBox, FilterField, selectClass } from "./filter-box";
+import { Badge, FieldTag, ResultBadge, billLabel, CardMore } from "./ui";
 
-const KINDS = ["すべて", "市長提出", "議員提出"] as const;
+type Kind = "すべて" | "市長提出" | "議員提出";
 
 export function BillList({ bills }: { bills: Bill[] }) {
-  const [kind, setKind] = useState<(typeof KINDS)[number]>("すべて");
+  const [kind, setKind] = useState<Kind>("すべて");
   const [field, setField] = useState("");
   const [category, setCategory] = useState("");
   const [query, setQuery] = useState("");
@@ -33,43 +34,49 @@ export function BillList({ bills }: { bills: Bill[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
-        <div className="flex overflow-hidden rounded-lg border border-border">
-          {KINDS.map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setKind(k)}
-              className={`px-3 py-1.5 ${kind === k ? "bg-primary text-white" : "bg-surface"}`}
-            >
-              {k}
-            </button>
-          ))}
-        </div>
-        <select className="rounded-lg border border-border bg-surface px-2 py-1.5" value={field} onChange={(e) => setField(e.target.value)}>
-          <option value="">分野: すべて</option>
-          {FIELDS.map((f) => (
-            <option key={f}>{f}</option>
-          ))}
-        </select>
-        <select
-          className="rounded-lg border border-border bg-surface px-2 py-1.5"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="">種類: すべて</option>
-          {categories.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
-        <input
-          type="search"
-          placeholder="キーワードで探す"
-          className="min-w-40 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </div>
+      <FilterBox
+        count={filtered.length}
+        canReset={Boolean(kind !== "すべて" || field || category || query)}
+        onReset={() => {
+          setKind("すべて");
+          setField("");
+          setCategory("");
+          setQuery("");
+        }}
+      >
+        <FilterField label="出した人">
+          <select className={selectClass} value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
+            <option value="すべて">すべて</option>
+            <option value="市長提出">市長が出した議案</option>
+            <option value="議員提出">議員が出した議案</option>
+          </select>
+        </FilterField>
+        <FilterField label="分野">
+          <select className={selectClass} value={field} onChange={(e) => setField(e.target.value)}>
+            <option value="">すべての分野</option>
+            {FIELDS.map((f) => (
+              <option key={f}>{f}</option>
+            ))}
+          </select>
+        </FilterField>
+        <FilterField label="議案の種類">
+          <select className={selectClass} value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option value="">すべての種類</option>
+            {categories.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </FilterField>
+        <FilterField label="言葉でさがす" wide>
+          <input
+            type="search"
+            placeholder="例: 給食、使用料、スケート"
+            className={`${selectClass} px-3`}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </FilterField>
+      </FilterBox>
 
       {filtered.length === 0 && <p className="text-sm text-muted">条件に合う議案はありません。</p>}
 
@@ -100,6 +107,7 @@ export function BillList({ bills }: { bills: Bill[] }) {
                         <FieldTag key={f} field={f} />
                       ))}
                     </div>
+                    <CardMore />
                   </Link>
                 </li>
               ))}

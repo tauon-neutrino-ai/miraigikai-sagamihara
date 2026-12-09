@@ -51,14 +51,14 @@ async function BillDetail({ params }: { params: Promise<{ id: string }> }) {
       </Card>
 
       {bill.background && (
-        <section>
+        <section className="detail-only">
           <h2 className="mb-2 text-lg font-bold">なぜ必要なの？</h2>
           <p>{bill.background}</p>
         </section>
       )}
 
       {bill.key_points.length > 0 && (
-        <section>
+        <section className="detail-only">
           <h2 className="mb-2 text-lg font-bold">ポイント</h2>
           <ul className="list-disc space-y-1 pl-6">
             {bill.key_points.map((p) => (
@@ -76,7 +76,7 @@ async function BillDetail({ params }: { params: Promise<{ id: string }> }) {
       )}
 
       {(proposers.length > 0 || supporters.length > 0) && (
-        <section>
+        <section className="detail-only">
           <h2 className="mb-2 text-lg font-bold">提出した議員</h2>
           {[
             ["提出者", proposers],

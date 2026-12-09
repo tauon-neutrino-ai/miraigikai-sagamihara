@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { FIELDS } from "@/lib/constants";
 import type { GeneralQuestion } from "@/lib/types";
 import { QuestionCard } from "./question-card";
+import { FilterBox, FilterField, selectClass } from "./filter-box";
 import { ScoreNotice } from "./ui";
 
 const SORTS = { date: "新しい順", high: "評価の高い順", low: "評価の低い順" } as const;
@@ -36,45 +37,60 @@ export function QuestionList({ questions }: { questions: GeneralQuestion[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
-        <select className="rounded-lg border border-border bg-surface px-2 py-1.5" value={type} onChange={(e) => setType(e.target.value)}>
-          <option value="">種類: すべて</option>
-          <option>一般質問</option>
-          <option>代表質問</option>
-        </select>
-        <select className="rounded-lg border border-border bg-surface px-2 py-1.5" value={session} onChange={(e) => setSession(e.target.value)}>
-          <option value="">会議: すべて</option>
-          {sessions.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-        <select className="rounded-lg border border-border bg-surface px-2 py-1.5" value={field} onChange={(e) => setField(e.target.value)}>
-          <option value="">分野: すべて</option>
-          {FIELDS.map((f) => (
-            <option key={f}>{f}</option>
-          ))}
-        </select>
-        <select
-          className="rounded-lg border border-border bg-surface px-2 py-1.5"
-          value={sort}
-          onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}
-        >
-          {Object.entries(SORTS).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </select>
-        <input
-          type="search"
-          placeholder="キーワード・議員名で探す"
-          className="min-w-40 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </div>
+      <FilterBox
+        count={filtered.length}
+        canReset={Boolean(type || session || field || query || sort !== "date")}
+        onReset={() => {
+          setType("");
+          setSession("");
+          setField("");
+          setQuery("");
+          setSort("date");
+        }}
+      >
+        <FilterField label="質問の種類">
+          <select className={selectClass} value={type} onChange={(e) => setType(e.target.value)}>
+            <option value="">すべて</option>
+            <option>一般質問</option>
+            <option>代表質問</option>
+          </select>
+        </FilterField>
+        <FilterField label="会議">
+          <select className={selectClass} value={session} onChange={(e) => setSession(e.target.value)}>
+            <option value="">すべての会議</option>
+            {sessions.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </FilterField>
+        <FilterField label="分野">
+          <select className={selectClass} value={field} onChange={(e) => setField(e.target.value)}>
+            <option value="">すべての分野</option>
+            {FIELDS.map((f) => (
+              <option key={f}>{f}</option>
+            ))}
+          </select>
+        </FilterField>
+        <FilterField label="ならべ方">
+          <select className={selectClass} value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}>
+            {Object.entries(SORTS).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </FilterField>
+        <FilterField label="言葉でさがす" wide>
+          <input
+            type="search"
+            placeholder="例: ごみ、学校、議員の名前"
+            className={`${selectClass} px-3`}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </FilterField>
+      </FilterBox>
       <ScoreNotice className="mb-3" />
-      <p className="mb-3 text-xs text-muted">{filtered.length} 件</p>
       <ul className="space-y-3">
         {filtered.slice(0, 200).map((q) => (
           <li key={q.id}>

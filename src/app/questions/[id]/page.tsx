@@ -103,7 +103,7 @@ async function QuestionDetail({ params }: { params: Promise<{ id: string }> }) {
             <span className="text-xs text-muted">5点満点（5つの基準の平均）</span>
           </div>
           {q.evaluation_comment && <p className="text-sm">{q.evaluation_comment}</p>}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="detail-only grid gap-4 sm:grid-cols-2">
             {q.good_points.length > 0 && (
               <div>
                 <h3 className="text-sm font-bold text-great">良かった点</h3>
@@ -125,7 +125,9 @@ async function QuestionDetail({ params }: { params: Promise<{ id: string }> }) {
               </div>
             )}
           </div>
-          <ScoreBreakdown scores={q.scores} />
+          <div className="detail-only">
+            <ScoreBreakdown scores={q.scores} />
+          </div>
         </Card>
       </section>
 

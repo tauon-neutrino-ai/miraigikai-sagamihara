@@ -45,7 +45,7 @@ function Refs({ refs, data }: { refs: string[]; data: Data }) {
       : [];
   });
   if (links.length === 0) return null;
-  return <div className="mt-2 flex flex-wrap gap-1.5 text-xs text-muted">{links}</div>;
+  return <div className="detail-only mt-2 flex flex-wrap gap-1.5 text-xs text-muted">{links}</div>;
 }
 
 async function ThemeDetail({ params }: { params: Promise<{ slug: string }> }) {
@@ -90,7 +90,7 @@ async function ThemeDetail({ params }: { params: Promise<{ slug: string }> }) {
         </div>
       </section>
 
-      <section>
+      <section className="detail-only">
         <h2 className="mb-3 text-xl font-bold">これまでの経緯</h2>
         <ol className="relative space-y-4 border-l-2 border-border pl-5">
           {c.timeline.map((t, i) => (
@@ -129,7 +129,7 @@ async function ThemeDetail({ params }: { params: Promise<{ slug: string }> }) {
                         ) : (
                           <span className="font-bold">{m.name}</span>
                         )}
-                        <p className="mt-1 text-sm">{m.summary}</p>
+                        <p className="detail-only mt-1 text-sm">{m.summary}</p>
                         <Refs refs={m.refs} data={data} />
                       </Card>
                     </li>

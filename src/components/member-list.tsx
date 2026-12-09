@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { MemberWithStats } from "@/lib/types";
-import { Badge, FieldTag, ScorePill } from "./ui";
+import { FilterBox, FilterField, selectClass } from "./filter-box";
+import { Badge, FieldTag, ScorePill, CardMore } from "./ui";
 
 const SORTS = { kana: "50音順", count: "一般質問・代表質問の多い順", score: "評価の高い順" } as const;
 
@@ -46,35 +47,47 @@ export function MemberList({ members }: { members: MemberWithStats[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
-        <select className="rounded-lg border border-border bg-surface px-2 py-1.5" value={faction} onChange={(e) => setFaction(e.target.value)}>
-          <option value="">会派: すべて</option>
-          {factions.map((f) => (
-            <option key={f}>{f}</option>
-          ))}
-        </select>
-        <select className="rounded-lg border border-border bg-surface px-2 py-1.5" value={ward} onChange={(e) => setWard(e.target.value)}>
-          <option value="">選出区: すべて</option>
-          {wards.map((w) => (
-            <option key={w}>{w}</option>
-          ))}
-        </select>
-        <select
-          className="rounded-lg border border-border bg-surface px-2 py-1.5"
-          value={sort}
-          onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}
-        >
-          {Object.entries(SORTS).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </select>
-        <label className="flex items-center gap-1.5">
-          <input type="checkbox" checked={showFormer} onChange={(e) => setShowFormer(e.target.checked)} />
-          元議員も表示
+      <FilterBox
+        count={filtered.length}
+        unit="人"
+        canReset={Boolean(faction || ward || sort !== "kana" || showFormer)}
+        onReset={() => {
+          setFaction("");
+          setWard("");
+          setSort("kana");
+          setShowFormer(false);
+        }}
+      >
+        <FilterField label="会派（議員のグループ）">
+          <select className={selectClass} value={faction} onChange={(e) => setFaction(e.target.value)}>
+            <option value="">すべての会派</option>
+            {factions.map((f) => (
+              <option key={f}>{f}</option>
+            ))}
+          </select>
+        </FilterField>
+        <FilterField label="選出区">
+          <select className={selectClass} value={ward} onChange={(e) => setWard(e.target.value)}>
+            <option value="">すべての区</option>
+            {wards.map((w) => (
+              <option key={w}>{w}</option>
+            ))}
+          </select>
+        </FilterField>
+        <FilterField label="ならべ方">
+          <select className={selectClass} value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}>
+            {Object.entries(SORTS).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </FilterField>
+        <label className="col-span-2 flex items-center gap-2 self-center text-sm sm:col-span-1">
+          <input type="checkbox" className="h-4 w-4" checked={showFormer} onChange={(e) => setShowFormer(e.target.checked)} />
+          やめた議員（元議員）も表示する
         </label>
-      </div>
+      </FilterBox>
 
       <div className="space-y-8">
         {groupList.map(([w, list]) => (
@@ -113,6 +126,7 @@ export function MemberList({ members }: { members: MemberWithStats[] }) {
                         <FieldTag key={f.field} field={f.field} />
                       ))}
                     </div>
+                    <CardMore />
                   </Link>
                 </li>
               ))}

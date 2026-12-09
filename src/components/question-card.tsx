@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { GeneralQuestion } from "@/lib/types";
-import { Badge, FieldTag, ScorePill, formatDate } from "./ui";
+import { Badge, FieldTag, ScorePill, formatDate, CardMore } from "./ui";
 
 export function QuestionCard({ q, showMember = true }: { q: GeneralQuestion; showMember?: boolean }) {
   return (
@@ -27,6 +27,7 @@ export function QuestionCard({ q, showMember = true }: { q: GeneralQuestion; sho
           <FieldTag key={f} field={f} />
         ))}
       </div>
+      <CardMore />
     </Link>
   );
 }
