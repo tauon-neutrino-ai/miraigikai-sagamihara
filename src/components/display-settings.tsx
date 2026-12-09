@@ -122,37 +122,33 @@ function removeFurigana() {
 
 function Toggle<T extends string>({
   label,
-  help,
   value,
   options,
   onChange,
 }: {
   label: string;
-  help: string;
   value: T;
   options: { value: T; label: string }[];
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span className="text-xs font-bold">{label}</span>
-      <div role="group" aria-label={label} className="inline-flex overflow-hidden rounded-full border border-primary">
+    <div className="flex items-center gap-1.5">
+      <span className="text-xs text-muted">{label}</span>
+      <div role="group" aria-label={label} className="inline-flex overflow-hidden rounded-full border border-border">
         {options.map((o) => (
           <button
             key={o.value}
             type="button"
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
-            className={`px-3 py-1 text-xs font-medium transition ${
-              value === o.value ? "bg-primary text-white" : "bg-surface text-primary hover:bg-primary-soft"
+            className={`px-2.5 py-0.5 text-xs transition ${
+              value === o.value ? "bg-primary text-white" : "bg-surface text-muted hover:text-primary"
             }`}
           >
-            {value === o.value ? "✓ " : ""}
             {o.label}
           </button>
         ))}
       </div>
-      <span className="text-xs text-muted">{help}</span>
     </div>
   );
 }
@@ -259,38 +255,30 @@ export function DisplaySettings() {
   }, [furigana]);
 
   return (
-    <div className="border-b border-border bg-primary-soft/60" data-no-furigana>
-      <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
-        <Toggle
-          label="ふりがな"
-          help={
-            status === "loading"
-              ? "ふりがなをつけています…"
-              : status === "error"
-                ? "ふりがなをつけられませんでした。時間をおいてもう一度お試しください"
-                : "漢字に読みがなをつけます（自動のため、まちがうことがあります）"
-          }
-          value={furigana ? "on" : "off"}
-          options={[
-            { value: "off", label: "つけない" },
-            { value: "on", label: "つける" },
-          ]}
-          onChange={(v) => {
-            if (v === "off") setStatus("");
-            setSetting("furigana", v);
-          }}
-        />
-        <Toggle
-          label="文章の量"
-          help={mode === "easy" ? "大事なところだけを表示しています" : "点数の内訳や経緯なども、すべて表示しています"}
-          value={mode}
-          options={[
-            { value: "easy", label: "かんたん" },
-            { value: "detail", label: "くわしい" },
-          ]}
-          onChange={(v) => setSetting("mode", v)}
-        />
-      </div>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1" data-no-furigana>
+      <Toggle
+        label="ふりがな"
+        value={furigana ? "on" : "off"}
+        options={[
+          { value: "off", label: "なし" },
+          { value: "on", label: "あり" },
+        ]}
+        onChange={(v) => {
+          if (v === "off") setStatus("");
+          setSetting("furigana", v);
+        }}
+      />
+      <Toggle
+        label="文章"
+        value={mode}
+        options={[
+          { value: "easy", label: "かんたん" },
+          { value: "detail", label: "くわしい" },
+        ]}
+        onChange={(v) => setSetting("mode", v)}
+      />
+      {status === "loading" && <span className="text-xs text-muted">ふりがなを準備中…</span>}
+      {status === "error" && <span className="text-xs text-poor">ふりがなをつけられませんでした</span>}
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { getTheme } from "@/lib/data";
 
 export async function generateMetadata({ params }: PageProps<"/themes/[slug]">): Promise<Metadata> {
   const d = await getTheme((await params).slug);
-  return { title: d?.theme.title ?? "テーマ深掘り", description: d?.theme.content.headline };
+  return { title: d?.theme.title ?? "話題別の経緯", description: d?.theme.content.headline };
 }
 
 export default function ThemePage({ params }: PageProps<"/themes/[slug]">) {
@@ -58,8 +58,8 @@ async function ThemeDetail({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <article className="space-y-10">
       <div>
-        <BackLink href="/themes" label="テーマ深掘りの一覧" />
-        <p className="text-sm text-muted">テーマ深掘り</p>
+        <BackLink href="/themes" label="話題別の経緯の一覧" />
+        <p className="text-sm text-muted">話題別の経緯</p>
         <h1 className="text-2xl font-bold">{theme.title}</h1>
         {theme.description && <p className="mt-1 text-sm text-muted">{theme.description}</p>}
       </div>

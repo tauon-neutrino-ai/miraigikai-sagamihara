@@ -24,14 +24,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {DISPLAY_SETTINGS_BOOT}
         </Script>
         <header className="border-b border-border bg-surface">
-          <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3">
-            <Link href="/" className="text-lg font-bold text-primary">
-              {SITE_NAME}
-            </Link>
+          <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <Link href="/" className="text-lg font-bold text-primary">
+                {SITE_NAME}
+              </Link>
+              <DisplaySettings />
+            </div>
             <SiteNav />
           </div>
         </header>
-        <DisplaySettings />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
         <footer className="border-t border-border bg-surface text-xs text-muted">
           <div className="mx-auto max-w-5xl space-y-1 px-4 py-6">

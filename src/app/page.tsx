@@ -35,32 +35,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="guide">
-        <h2 id="guide" className="mb-1 text-xl font-bold">
-          このサイトでできること
-        </h2>
-        <p className="mb-4 text-sm text-muted">知りたいことに合わせて、下のボタンから選んでください。画面の上のメニューからも同じページに行けます。</p>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {GUIDE.map((g) => (
-            <li key={g.href}>
-              <Link
-                href={g.href}
-                className="flex h-full flex-col rounded-xl border-2 border-border bg-surface p-4 transition hover:border-primary"
-              >
-                <span className="flex items-center gap-2 text-lg font-bold">
-                  <span aria-hidden className="text-2xl">
-                    {g.icon}
-                  </span>
-                  {g.title}
-                </span>
-                <span className="mt-1 flex-1 text-sm text-muted">{g.text}</span>
-                <CardMore label={g.action} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {digested.length > 0 && (
         <section>
           <div className="mb-3 flex items-baseline justify-between">
@@ -156,48 +130,3 @@ export default async function Home() {
   );
 }
 
-/** トップページの「このサイトでできること」 */
-const GUIDE = [
-  {
-    href: "/sessions",
-    icon: "🗓️",
-    title: "会議のまとめ",
-    text: "会議ごとに、大事な議案と、議員の質問で話題になったことをまとめて読めます。まずはここがおすすめです。",
-    action: "会議のまとめを見る",
-  },
-  {
-    href: "/themes",
-    icon: "🔍",
-    title: "テーマ深掘り",
-    text: "スケート場、リニア、学校、防災など、気になるテーマのこれまでの経緯と今の状況がわかります。",
-    action: "テーマを選ぶ",
-  },
-  {
-    href: "/bills",
-    icon: "📄",
-    title: "議案",
-    text: "市議会で決めたこと（条例・予算など）を1件ずつ、わかりやすい言葉で説明しています。賛成多数・全会一致などの結果も見られます。",
-    action: "議案をさがす",
-  },
-  {
-    href: "/questions",
-    icon: "🙋",
-    title: "一般質問・代表質問",
-    text: "議員が市にどんな質問をして、市がどう答えたかがわかります。分野や会議で絞りこめます。",
-    action: "質問をさがす",
-  },
-  {
-    href: "/members",
-    icon: "👤",
-    title: "議員",
-    text: "議員ひとりひとりの、よく質問する分野・質問の回数・議長経験などがわかります。",
-    action: "議員を見る",
-  },
-  {
-    href: "/about",
-    icon: "ℹ️",
-    title: "このサイトについて",
-    text: "このサイトの作り方や、質問の評価のしかた、注意点を説明しています。",
-    action: "説明を読む",
-  },
-];

@@ -3,14 +3,14 @@ import Link from "next/link";
 import { EmptyState, PageTitle, CardMore } from "@/components/ui";
 import { getThemes } from "@/lib/data";
 
-export const metadata: Metadata = { title: "テーマ深掘り" };
+export const metadata: Metadata = { title: "話題別の経緯" };
 
 export default async function ThemesPage() {
   const themes = await getThemes();
   return (
     <div>
       <PageTitle
-        title="テーマ深掘り"
+        title="話題別の経緯"
         lead="気になるテーマについて、議案と議員の質問・市の答弁をもとに、これまでの経緯・現在の状況・関心のある議員をまとめています。"
       />
       {themes.length === 0 ? (
