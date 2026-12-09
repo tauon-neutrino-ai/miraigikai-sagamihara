@@ -1,6 +1,5 @@
 import Link from "next/link";
-import odako from "@/assets/odako.webp";
-import { Photo } from "@/components/photo";
+import { PAGE_PHOTOS, Photo } from "@/components/photo";
 import { QuestionCard } from "@/components/question-card";
 import {
   Badge,
@@ -37,12 +36,7 @@ export default async function Home() {
       <section className="overflow-hidden rounded-2xl bg-primary-soft">
         {/* 相模原の風景（写真はサイト運営者の撮影） */}
         <Photo
-          photo={{
-            src: odako,
-            alt: "相模の大凧まつりで、大凧を揚げる人たち",
-            caption: "相模の大凧",
-            position: "50% 35%",
-          }}
+          photo={PAGE_PHOTOS.odako}
           className="h-48 sm:h-80"
           sizes="(min-width: 1024px) 1024px, 100vw"
           priority

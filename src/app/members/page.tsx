@@ -10,6 +10,7 @@ export default async function MembersPage() {
   return (
     <div>
       <PageTitle
+        photo="sagamiharaParkNight"
         title="議員"
         lead="議員ごとに、一般質問・代表質問の回数・評価・よく取り上げる分野、議長経験、議員立法（中心的な役割を果たした議員提案条例）の有無をまとめています。"
       />

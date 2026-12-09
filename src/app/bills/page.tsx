@@ -10,6 +10,7 @@ export default async function BillsPage() {
   return (
     <div>
       <PageTitle
+        photo="sagamiharaPark"
         title="議案"
         lead="市長が提出した議案と、議員が提出した議案（議員提出議案）を、会議ごとにまとめています。"
       />

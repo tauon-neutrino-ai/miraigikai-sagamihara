@@ -10,6 +10,7 @@ export default async function SessionsPage() {
   return (
     <div>
       <PageTitle
+        photo="sakuraDori"
         title="会議のまとめ"
         lead="会議ごとに、重要な議案と、複数の議員が取り上げた論点をまとめています。まとめから各議案や質問の詳しいページへ移れます。"
       />
@@ -34,10 +35,21 @@ export default async function SessionsPage() {
                 ) : (
                   <ul className="mt-2 space-y-1 text-sm">
                     {s.digests
-                      .sort((a, b) => (a.kind === "議案" ? -1 : 1) - (b.kind === "議案" ? -1 : 1))
+                      .sort(
+                        (a, b) =>
+                          (a.kind === "議案" ? -1 : 1) -
+                          (b.kind === "議案" ? -1 : 1),
+                      )
                       .map((d) => (
-                        <li key={d.kind} className="flex flex-wrap items-center gap-2">
-                          <Badge tone={d.kind === "議案" ? "neutral" : "accent"}>{d.kind === "議案" ? "議案" : "質問"}</Badge>
+                        <li
+                          key={d.kind}
+                          className="flex flex-wrap items-center gap-2"
+                        >
+                          <Badge
+                            tone={d.kind === "議案" ? "neutral" : "accent"}
+                          >
+                            {d.kind === "議案" ? "議案" : "質問"}
+                          </Badge>
                           <span>{d.headline}</span>
                         </li>
                       ))}

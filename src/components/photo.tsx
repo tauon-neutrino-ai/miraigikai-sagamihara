@@ -1,6 +1,12 @@
 // 相模原の風景写真（写真はサイト運営者の撮影）。右下に場所の名前を小さく出す。
 import Image, { type StaticImageData } from "next/image";
 import greenTower from "@/assets/green-tower.webp";
+import illumillion from "@/assets/illumillion.webp";
+import odako from "@/assets/odako.webp";
+import sagamiharaParkNight from "@/assets/sagamihara-park-night.webp";
+import sagamiharaPark from "@/assets/sagamihara-park.webp";
+import sakuraDori from "@/assets/sakura-dori.webp";
+import shibazakura from "@/assets/shibazakura.webp";
 
 export type SitePhoto = {
   src: StaticImageData;
@@ -17,6 +23,42 @@ export const PAGE_PHOTOS = {
     alt: "あじさいの奥にそびえる麻溝公園のグリーンタワー",
     caption: "麻溝公園",
     position: "50% 10%",
+  },
+  sakuraDori: {
+    src: sakuraDori,
+    alt: "満開の桜がトンネルのように続く市役所さくら通り",
+    caption: "市役所さくら通り",
+    position: "50% 45%",
+  },
+  sagamiharaPark: {
+    src: sagamiharaPark,
+    alt: "県立相模原公園の噴水広場と、奥に見えるグリーンタワー",
+    caption: "県立相模原公園",
+    position: "50% 30%",
+  },
+  shibazakura: {
+    src: shibazakura,
+    alt: "相模川沿いに一面に咲く芝桜と桜",
+    caption: "相模川の芝ざくら",
+    position: "50% 55%",
+  },
+  sagamiharaParkNight: {
+    src: sagamiharaParkNight,
+    alt: "イルミネーションで彩られた夜の県立相模原公園",
+    caption: "県立相模原公園（夜）",
+    position: "60% 50%",
+  },
+  illumillion: {
+    src: illumillion,
+    alt: "さがみ湖イルミリオンの光で描かれた建物と噴水",
+    caption: "さがみ湖イルミリオン",
+    position: "50% 45%",
+  },
+  odako: {
+    src: odako,
+    alt: "相模の大凧まつりで、大凧を揚げる人たち",
+    caption: "相模の大凧",
+    position: "50% 35%",
   },
 } satisfies Record<string, SitePhoto>;
 
